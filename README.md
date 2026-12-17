@@ -2,9 +2,9 @@
 
 음표와 쉼표 카드를 꽂고 초록 버튼을 누르면 카드 길이만큼 부저가 울리거나 쉰다. 카드 아래 LED는 지금까지 연주한 음표를 한 칸씩 쌓아 보여 준다.
 
-[제작기 읽기](docs/blog-post.md) · [사진 10장](docs/photos/README.md) · [제작·연주 영상 받기](https://github.com/yeyebee/rhythm-card-player/releases/download/video-20261216/rhythm-card-player.mp4) · [시뮬레이터](docs/index.html) · [펌웨어](main_v1.cpp)
+[제작기 읽기](docs/blog-post.md) · [사진 10장](docs/photos/README.md) · [시뮬레이터](docs/index.html) · [펌웨어](main_v1.cpp)
 
-[![12월 16일에 연주한 박자기. 분홍 6칸과 빨강 8칸 뒤에 노랑 한 칸 음표 두 장이 놓여 있다.](docs/photos/december-playback.jpg)](https://github.com/yeyebee/rhythm-card-player/releases/tag/video-20261216)
+![12월 16일에 연주한 박자기. 분홍 6칸과 빨강 8칸 뒤에 노랑 한 칸 음표 두 장이 놓여 있다.](docs/photos/december-playback.jpg)
 
 *위 배치는 6 + 8 + 1 + 1로 16칸을 채운다. 음표 16칸과 카드 사이 간격 세 번을 더하면 1.9초다.*
 
@@ -20,7 +20,7 @@
 
 ## 제작·연주 영상
 
-[MP4 다운로드](https://github.com/yeyebee/rhythm-card-player/releases/download/video-20261216/rhythm-card-player.mp4) · [릴리스와 파일 정보](https://github.com/yeyebee/rhythm-card-player/releases/tag/video-20261216) · 3분 20초 · 1920×1080 · 스테레오
+유튜브에 올릴 예정입니다. 전체 길이는 3분 20초입니다.
 
 | 시작 | 촬영일 | 장면 |
 | ---: | --- | --- |
