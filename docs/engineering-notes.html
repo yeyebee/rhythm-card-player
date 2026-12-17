@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박자기 · 펌웨어 개발 기록</title>
+<style>
+body{max-width:1040px;margin:auto;padding:32px 18px;font:16px/1.8 system-ui,sans-serif;color:#192d44}
+a{color:#00726b}table{border-collapse:collapse;min-width:670px}th,td{padding:12px;border-bottom:1px solid #c9d5dc;text-align:left;vertical-align:top}
+th,pre{background:#f1f5f9}pre{padding:16px;overflow:auto}.table-wrap{overflow-x:auto}h2{margin-top:42px}
+</style></head><body>
+<a href="index.html">박자기 시뮬레이터와 결선 안내</a>
+<h1>펌웨어 개발 기록</h1>
+<p>이 문서는 초기 코드와 당시 측정 조건을 기록한 자료입니다. 현재 배선과 시간 설정은 <a href="../main_v1.cpp">main_v1.cpp</a>를 기준으로 합니다.</p>
+<section id="review">
+<h2>01. 원본의 모순과 충돌</h2>
+<p>아래 위치는 원본 <code>test_v3.cpp</code>의 줄 번호입니다. 논리적 결함과 하드웨어에 따라 달라지는 가정을 구분했습니다.</p>
+<div class="table-wrap"><table><thead><tr><th>위치·분류</th><th>발견한 문제</th><th>main_v1의 처리</th></tr></thead><tbody>
+<tr><td>103, 114, 220~221줄<br>정의되지 않은 동작</td><td>초기화하지 않은 지역 배열에서, 연속 센서 값이 다를 때 기존 배열 값을 읽습니다. 이전 측정값이 저장된 배열이 아닙니다.</td><td>배열을 초기화하고 전체 32센서가 4회 연속 같은 스냅샷일 때만 확정합니다.</td></tr>
+<tr><td>103~116줄<br>데이터 불일치</td><td>로그에 출력한 입력을 버리고 다음 상태에서 다시 읽습니다. 출력값과 실제 해석값이 다를 수 있습니다.</td><td>확정한 스냅샷 하나를 출력과 해석에 함께 사용합니다.</td></tr>
+<tr><td>366~395줄<br>종료 표식 누락</td><td><code>10</code> 뒤의 <code>00</code>을 끝 표식 없이 쉼표 길이에 더합니다. 한 칸 쉼표의 인식이 남은 빈 칸 수에 따라 달라집니다.</td><td>긴 쉼표에는 끝의 <code>10</code>이 반드시 필요합니다. 뒤쪽 빈 칸은 길이에 포함하지 않습니다.</td></tr>
+<tr><td>380~409줄<br>패턴 충돌</td><td><code>10 10</code>도 2칸 쉼표로 합치지만 별도의 2칸 규칙은 <code>00 10</code>입니다. <code>10 00 10</code>은 3칸 쉼표 또는 1칸+2칸 쉼표로 해석됩니다.</td><td>2칸 쉼표는 <code>00 10</code>으로 통일합니다. <code>10 10</code>은 1칸 쉼표 두 장입니다. 모호성은 감지하며 긴 쉼표를 우선합니다.</td></tr>
+<tr><td>257~435줄<br>검증 중복·오류 처리</td><td>패턴 검사, 종료 탐색, 배치 검사가 중복됩니다. 일부 잘못된 길이는 즉시 실패하지 않고 한 칸만 이동해 후속 검사에 맡깁니다.</td><td>하나의 파서가 0번 칸부터 마지막 카드까지 완전히 해석해야 성공합니다. 실패하면 카드 결과는 비웁니다.</td></tr>
+<tr><td>503~516줄<br>불완전한 데이터 모델</td><td>쉼표 색상을 타입 9에만 배정해 타입 10~14에는 명시적으로 넣지 않습니다. 실제 쉼표 재생은 색상을 쓰지 않으므로 당장 보이는 오류와는 구분해야 합니다.</td><td>카드는 <code>종류 + 시작 + 길이</code>만 저장합니다. 음표 색상은 길이에서 계산하고 쉼표 LED는 끕니다.</td></tr>
+<tr><td>97, 208, 560~587줄<br>응답 지연</td><td><code>delay()</code>와 전체 재생 반복문 때문에 재생 중 버튼을 확인하지 못합니다. 버튼 접점 흔들림도 걸러내지 않습니다.</td><td><code>millis()</code> 기반 단계 실행과 30ms 디바운스를 적용합니다. 버튼 이벤트는 한 번의 안정된 누름에 한 번 발생합니다.</td></tr>
+<tr><td>560, 575, 587줄<br>박자 정책</td><td>원본은 음표 칸당 200ms, 쉼표 500ms, 카드 사이 200ms입니다. 같은 칸 수가 같은 음악적 길이를 뜻하지 않습니다.</td><td>2026-12-11 수정. 음표·쉼표 모두 칸당 100ms, 카드 사이 100ms로 설정했습니다.</td></tr>
+<tr><td>595~596줄<br>주석과 실행 충돌</td><td>“LED는 켜진 상태로 유지”라는 주석 바로 뒤에서 <code>clearLEDs()</code>를 호출합니다.</td><td>원본의 실제 동작에 맞춰 완료·중단·오류 시 모두 끕니다. 재생 중 이전 음표 LED는 유지합니다.</td></tr>
+<tr><td>9, 21, 161, 522줄<br>불필요한 경로</td><td><code>SLIDE_DELAY</code>, <code>findCommaEnd()</code>, 재생에 쓰이지 않는 <code>slotColors</code>가 남아 있습니다. 상태와 <code>systemRunning</code>도 중복됩니다.</td><td>미사용 경로를 없애고 상태를 한 곳에서 관리합니다. 센서 핀 배열도 계산으로 대체합니다.</td></tr>
+<tr><td>파일 전체<br>C++ 빌드 구조</td><td>정의보다 먼저 함수를 호출하지만 선언이 없습니다. <code>.cpp</code>에는 Arduino의 <code>.ino</code>용 자동 함수 선언 생성이 적용되지 않습니다.</td><td><code>Arduino.h</code>를 명시적으로 포함하고 클래스 안에 책임을 정리했습니다. 실제 <code>.cpp</code>로 컴파일했습니다. <a href="https://docs.arduino.cc/arduino-cli/sketch-build-process">Arduino 빌드 규칙</a></td></tr>
+</tbody></table></div>
+</section>
+
+<h2>02. 센서 입력 확인</h2>
+<details><summary>뒤쪽 센서 감지 점검: 4·6·2·4칸 배치</summary>
+<p>네 장이 모두 음표이며 0번 슬롯부터 빈틈없이 올바른 방향으로 놓였다면 예상 입력은 다음과 같습니다.</p>
+<pre>Sensors (L/R): 01 00 00 11 01 00 00 00 00 11 01 11 01 00 00 11
+Note start=0 length=4
+Note start=4 length=6
+Note start=10 length=2
+Note start=12 length=4</pre>
+<p>앞에 한 장을 두었을 때 보고된 입력 <code>01 00 00 11 00 00 00 00 00 00 00 00 00 10 00 00</code>의 추가 감지는 <strong>0부터 센 13번 슬롯(왼쪽에서 14번째)의 왼쪽, D28</strong>입니다. 오른쪽은 D29입니다. 위 네 장 배치에서도 13번은 마지막 4칸 음표의 내부이므로 <code>00</code>이 예상됩니다.</p>
+<p>기존 바이너리가 test_v3와 같은 코드라면 미초기화 값 문제가 있어 이 로그만으로 센서 불량을 확정할 수 없습니다. 업로드 전 현재 바이너리에서는 물리 버튼으로 같은 배치의 로그를 여러 번 남겨 비교합니다. 새 코드의 안정화된 로그에서도 같은 위치가 계속 <code>10</code>이면 D28에 연결된 센서 출력·배선·감도·주변 반사를 점검할 근거가 됩니다. 입력 모드나 감지 극성은 이번 변경에서 바꾸지 않았습니다.</p>
+</details>
+<h3>2026-10-05 내부 풀업 실기 확인</h3>
+<p>핀을 옮기기 전, 당시 센서 D2~D33 전체를 <code>INPUT_PULLUP</code>으로 변경하고 COM13에 업로드했습니다. 플래시 쓰기 후 8,966바이트 검증을 통과했습니다. 전역 RAM은 481바이트입니다. 변경 전 플래시는 로컬 <code>backups/</code>에 별도로 보관했습니다.</p>
+<pre>변경 전: 01111111110111111111111111111111
+변경 후: 11111111110111111111111111111111</pre>
+<p>각각 8회 측정에서 위 값이 유지되었습니다. 원시 입력 기준 D2는 LOW에서 HIGH로 바뀌었고 D12는 LOW로 유지됐습니다. 실제 카드 상태를 별도로 확인하지 않았으므로 정상 여부나 고장 원인은 확정하지 않았습니다.</p>
+<p>내부 풀업은 구동되지 않는 입력을 HIGH 쪽으로 유지합니다. 센서 출력 회로에 따라 필요 여부가 달라지며, 센서가 LOW를 구동하는 원인 자체를 해결하는 기능은 아닙니다. <a href="https://github.com/arduino/docs-content/blob/main/content/learn/02.microcontrollers/01.digital-pins/digital-pins.md">Arduino 디지털 입력·풀업 설명</a></p>
+<h2>03. 초기 빌드 기록</h2>
+<h3>검증 결과 · 2026-09-15</h3>
+<ul>
+<li><strong>실제 AVR 빌드 성공:</strong> Arduino CLI 1.2.0 / Arduino AVR core 1.8.6 / avr-g++ 7.3.0 / FastLED 3.9.20 / <code>arduino:avr:mega</code>.</li>
+<li><strong>메모리:</strong> 2026-09-28 시리얼 트리거 추가 후 재빌드 기준 플래시 8,674바이트, 전역 RAM 477바이트. RAM 수치는 지역 변수·스택의 최대 사용량을 포함하지 않습니다.</li>
+<li><strong>C++ 로직 검증 성공:</strong> 첫 8칸의 모든 65,536개 입력(뒤 8칸은 비움)을 독립적인 카드 패턴 열거기와 비교했습니다. 해석 가능 여부, 모호성, 긴 카드 우선순위와 연속 배치를 확인했습니다.</li>
+<li><strong>추가 회귀 검증:</strong> 모든 카드 길이, 16칸 경계, 잘못된 입력의 전체 거부, 센서 흔들림·제한 시간, 버튼 접점 흔들림, 음표·쉼표·간격의 시간, LED 누적·종료, 시간 카운터 순환, 재생 중 중단·오류 재시도를 확인했습니다.</li>
+<li><strong>2026-09-28 추가 검증:</strong> 시리얼 <code>a</code>의 시작·읽기 중 중단·재생 중 중단·오류 재시도·완료 후 재시작, CR/LF 및 다른 문자 무시, 버튼과 동시 입력을 확인했습니다. 4·6·2·4칸 음표 배치와 보고된 뒤쪽 추가 감지 패턴도 회귀 시험에 포함했습니다. 장치 업로드는 하지 않았습니다.</li>
+<li><strong>경고:</strong> AVR 빌드의 경고는 설치된 FastLED 및 Arduino core 내부에서 발생했습니다. 새 코드의 호스트 빌드는 <code>/W4 /WX</code>로 통과했습니다.</li>
+<li><strong>HTML 검증 성공:</strong> 문서 링크·ID, 별도 JavaScript 파서의 65,536개 입력, 화면 생성·재생·중단·입력 변경·엄격 모드를 가상 DOM에서 시험했습니다. <a href="../tests/docs_test.js">tests/docs_test.js</a>를 Node.js로 실행할 수 있습니다. 이 환경의 Node 22.12.0은 한글 경로에서 비정상 종료하여 동일 파일을 영문 임시 경로로 복사해 검증했습니다.</li>
+<li><strong>검증 범위:</strong> 로직 시험은 가짜 핀·시간·LED로 실제 cpp를 실행합니다. 실제 장치의 잡음, 발광, 부저 출력과 정확한 시간은 하드웨어에서 별도 확인해야 합니다.</li>
+</ul>
+</body></html>
