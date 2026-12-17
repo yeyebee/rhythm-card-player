@@ -1,6 +1,6 @@
 # 박자기 제작 사진
 
-[제작기](../blog-post.md) · [배선표](../../README.md)
+[제작기](../blog-post.md) · [배선표](../../README.md) · [회로·배선과 연주 영상](https://youtu.be/bqHFL-Dfu_s) · [작동만 보기 · 9초](https://youtu.be/mOq2_5vbh_k)
 
 사진을 누르면 크게 볼 수 있다. 아래 열 장은 촬영 순서대로 정리했다. 카드의 종이 색과 센서 배선은 제작 시점에 따라 다르다.
 
