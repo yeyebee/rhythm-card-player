@@ -2,11 +2,11 @@
 
 음표와 쉼표 카드를 꽂고 초록 버튼을 누르면 카드 길이만큼 부저가 울리거나 쉰다. 카드 아래 LED는 지금까지 연주한 음표를 한 칸씩 쌓아 보여 준다.
 
-[제작기 읽기](docs/blog-post.md) · [사진 10장](docs/photos/README.md) · [시뮬레이터](docs/index.html) · [펌웨어](main_v1.cpp)
+[제작기 읽기](docs/blog-post.md) · [실물 사진과 연주 장면](docs/photos/README.md) · [시뮬레이터](docs/index.html) · [펌웨어](main_v1.cpp)
 
-[![12월 16일에 연주한 박자기. 분홍 6칸과 빨강 8칸 뒤에 노랑 한 칸 음표 두 장이 놓여 있다. 누르면 작동 영상을 재생한다.](docs/photos/december-playback.jpg)](https://youtu.be/mOq2_5vbh_k)
+[![초록 버튼과 4·6·3·2칸 음표 카드 아래로 네 가지 색의 LED가 켜진 박자기](docs/showcase/sequence.jpg)](https://youtu.be/bqHFL-Dfu_s?t=138)
 
-*위 배치는 6 + 8 + 1 + 1로 16칸을 채운다. 음표 16칸과 카드 사이 간격 세 번을 더하면 1.9초다.*
+*10월 4일 연주 장면. 4 + 6 + 3 + 2로 열다섯 칸을 채웠다. 마지막 한 칸은 비어 있어 LED도 거기서 멈춘다. 사진을 누르면 이 장면을 볼 수 있다.*
 
 | [회로·배선과 연주 과정 보기](https://youtu.be/bqHFL-Dfu_s) | [작동만 보기 · 9초](https://youtu.be/mOq2_5vbh_k) |
 | :---: | :---: |
@@ -38,6 +38,10 @@
 10월과 12월에 같은 길이의 카드를 연주하는 속도가 달라진 과정은 [제작기](docs/blog-post.md)에 정리했다.
 
 ## 카드와 센서
+
+| 카드를 빼면 보이는 센서 | 두 번째 음표를 꽂는 순간 |
+| :---: | :---: |
+| [![흰 테두리 안의 센서 열과 왼쪽 초록 버튼](docs/showcase/sensor-bed.jpg)](docs/showcase/sensor-bed.jpg) | [![네 칸 음표 바로 옆에 분홍 여섯 칸 음표를 꽂는 손](docs/showcase/insertion.jpg)](docs/showcase/insertion.jpg) |
 
 왼쪽 첫 칸부터 빈틈없이 채운다. 버튼을 한 번 더 누르면 읽기나 연주를 중단한다. 시리얼 모니터의 **9600 baud, 소문자 `a`**도 같은 기능을 한다.
 

@@ -2,7 +2,19 @@
 
 [제작기](../blog-post.md) · [배선표](../../README.md) · [회로·배선과 연주 영상](https://youtu.be/bqHFL-Dfu_s) · [작동만 보기 · 9초](https://youtu.be/mOq2_5vbh_k)
 
-사진을 누르면 크게 볼 수 있다. 아래 열 장은 촬영 순서대로 정리했다. 카드의 종이 색과 센서 배선은 제작 시점에 따라 다르다.
+사진을 누르면 크게 볼 수 있다. 영상에서 고른 다섯 장면에 이어 제작 사진 열 장을 촬영 순서대로 정리했다. 카드의 종이 색과 센서 배선은 제작 시점에 따라 다르다.
+
+## 센서에서 연주까지
+
+| 카드가 들어갈 앞면 | 센서 기판이 늘어선 뒷면 |
+| :---: | :---: |
+| [![카드를 넣기 전 센서가 드러난 박자기](../showcase/sensor-bed.jpg)](../showcase/sensor-bed.jpg) | [![센서 기판의 커넥터와 여러 색의 신호선](../showcase/wiring-row.jpg)](../showcase/wiring-row.jpg) |
+| **분홍 음표를 꽂는 순간** | **15칸을 연주한 순간** |
+| [![손으로 분홍 카드를 끼우는 모습](../showcase/insertion.jpg)](../showcase/insertion.jpg) | [![4·6·3·2칸 음표 네 장과 마지막 빈칸](../showcase/sequence.jpg)](../showcase/sequence.jpg) |
+
+[![박자기의 16칸을 분홍, 초록, 파랑, 초록 네 장으로 채운 모습](../showcase/four-cards.jpg)](../showcase/four-cards.jpg)
+
+*10월 29일. 6·4·2·4칸 음표 아래에 같은 순서로 불이 켜졌다. [이 배치의 실제 연주 듣기](https://youtu.be/bqHFL-Dfu_s?t=169)*
 
 ## 9월 28일 · 네 장으로 16칸 채우기
 
