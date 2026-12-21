@@ -4,9 +4,9 @@
 
 [제작기 읽기](docs/blog-post.md) · [실물 사진과 연주 장면](docs/photos/README.md) · [시뮬레이터](docs/index.html) · [펌웨어](main_v1.cpp)
 
-[![초록 버튼과 4·6·3·2칸 음표 카드 아래로 네 가지 색의 LED가 켜진 박자기](docs/showcase/sequence.jpg)](https://youtu.be/bqHFL-Dfu_s?t=138)
+[![카드로 만든 리듬 · 분홍, 빨강, 노랑 두 장을 꽂은 박자기 소개 영상](docs/showcase/rhythm-cards.jpg)](https://youtu.be/0i5G0vA2rps)
 
-*10월 4일 연주 장면. 4 + 6 + 3 + 2로 열다섯 칸을 채웠다. 마지막 한 칸은 비어 있어 LED도 거기서 멈춘다. 사진을 누르면 이 장면을 볼 수 있다.*
+**[▶ 박자기 소개 영상 · 1분 4초](https://youtu.be/0i5G0vA2rps)** · [00:13 센서 배선](https://youtu.be/0i5G0vA2rps?t=13) · [00:38 리듬 비교](https://youtu.be/0i5G0vA2rps?t=38) · [00:56 완성판 연주](https://youtu.be/0i5G0vA2rps?t=56)
 
 | [회로·배선과 연주 과정 보기](https://youtu.be/bqHFL-Dfu_s) | [작동만 보기 · 9초](https://youtu.be/mOq2_5vbh_k) |
 | :---: | :---: |
@@ -23,6 +23,10 @@
 시뮬레이터는 **음표 한 칸, 쉼표 한 칸, 카드 사이 간격을 각각 0.1초**로 고정한다. 소리는 브라우저에서 합성하며, 센서 판독과 통신에 걸리는 시간은 포함하지 않는다. [작동 영상](https://youtu.be/mOq2_5vbh_k)에서 실제 부저 소리와 비교해 볼 수 있다.
 
 ## 회로와 연주 장면 찾아보기
+
+[![초록 버튼과 4·6·3·2칸 음표 카드 아래로 네 가지 색의 LED가 켜진 박자기](docs/showcase/sequence.jpg)](https://youtu.be/bqHFL-Dfu_s?t=138)
+
+*10월 4일 연주 장면. 4 + 6 + 3 + 2로 열다섯 칸을 채웠다. 마지막 한 칸은 비어 있어 LED도 거기서 멈춘다. 사진을 누르면 이 장면을 볼 수 있다.*
 
 [회로·배선과 연주 과정](https://youtu.be/bqHFL-Dfu_s)은 2026년 촬영본 여섯 편을 시간순으로 이은 영상이다. 아래에서 시작 시각을 누르면 해당 장면이 열린다.
 
